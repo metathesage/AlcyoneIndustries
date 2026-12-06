@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #050507;
+    color: #f4f5f8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(239, 229, 207, 0.24);
+    color: #f4f5f8;
+  }
+}
+
+/* Subtle architectural dot matrix matching the Alcyone halftone motif */
+.alcyone-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial infinite marquee for spatial chapter divider */
+@keyframes alcyone-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.alcyone-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: alcyone-marquee 42s linear infinite;
+}
+
+.alcyone-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle drifting snow shimmer for Alcyone Noel stage */
+@keyframes alcyone-snow-drift {
+  0% {
+    transform: translate3d(0, -6%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-14px, 108%, 0);
+    opacity: 0;
+  }
+}
+
+.alcyone-snow-flake {
+  animation: alcyone-snow-drift linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .alcyone-marquee-track,
+  .alcyone-snow-flake {
+    animation: none !important;
+  }
+}
+
+/* Custom minimal range slider styling */
+input[type="range"].alcyone-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  height: 2px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].alcyone-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #efe5cf;
+  border: 1px solid rgba(5, 5, 7, 0.85);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].alcyone-range::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+}
+
+input[type="range"].alcyone-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #efe5cf;
+  border: 1px solid rgba(5, 5, 7, 0.85);
+  cursor: pointer;
+}

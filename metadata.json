@@ -1,0 +1,6 @@
+{
+  "name": "Alcyone — Interactive Brand Splash",
+  "description": "An animated, interactive halftone starlight splash screen and standalone HTML generator for the Alcyone brand marks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
