@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alcyone Industries — Interactive Showcase &amp; Asset Systems</title>
+  <meta name="description" content="Games, AI tooling, security reviews, and interactive 3D icon systems crafted by Alcyone Industries (@metathesage)." />
+  <meta property="og:title" content="Alcyone Industries — Interactive Showcase" />
+  <meta property="og:description" content="Live 3D icon viewer, games, AI tooling, and smart-contract security from Alcyone Industries." />
+  <meta property="og:image" content="./assets/og-alcyone.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/alcyone-mark.png" />
+  <style>
+    :root {
+      --bg: #07080f;
+      --bg-2: #0d1020;
+      --panel: rgba(16, 19, 34, 0.78);
+      --panel-hover: rgba(24, 29, 50, 0.92);
+      --border: rgba(154, 174, 255, 0.16);
+      --border-strong: rgba(182, 200, 255, 0.36);
+      --text: #f2f5ff;
+      --muted: #98a4c9;
+      --accent: #b8c8ff;
+      --accent-2: #8ef0e8;
+      --radius: 18px;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at 15% -5%, rgba(114, 134, 255, 0.18), transparent 60%),
+        radial-gradient(900px 540px at 90% 8%, rgba(102, 228, 226, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 8, 15, 0.76);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      border: 1px solid rgba(142, 240, 232, 0.25);
+      background: rgba(142, 240, 232, 0.06);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 56ch;
+      margin: 0 0 1.75rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--panel-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #c9d6ff, #90ece6);
+      color: #090b13;
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #dce5ff, #aaf7f2);
+      border-color: transparent;
+    }
+
+    .hero-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    .hero-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .hero-card-meta {
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    section {
+      padding: 2.75rem 0;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.015em;
+    }
+    .sec-head p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .viewer-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #090a12;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.4);
+    }
+    .viewer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .viewer-bar a { color: var(--accent-2); }
+    .viewer-frame iframe {
+      display: block;
+      width: 100%;
+      height: 540px;
+      border: 0;
+      background: #090a12;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--panel-hover);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      flex: 1;
+    }
+    .card .card-link {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent-2);
+      margin-top: 0.35rem;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .icon-tile {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 0.65rem;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .icon-tile img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+    .icon-tile span {
+      display: block;
+      margin-top: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+
+    .cta-panel {
+      margin-top: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(600px 260px at 85% 50%, rgba(142, 240, 232, 0.10), transparent 65%),
+        var(--panel);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .cta-panel h2 { margin: 0 0 0.35rem; font-size: 1.45rem; }
+    .cta-panel p { margin: 0; color: var(--muted); max-width: 54ch; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      padding: 1.8rem 0 2.6rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .viewer-frame iframe { height: 420px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .card, .icon-tile { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="./assets/alcyone-mark.png" alt="Alcyone mark" />
+        <span>Alcyone Industries</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#icons-3d">3D Icons</a>
+        <a href="#metal-icons">Metal Icons</a>
+        <a href="#projects">Ecosystem</a>
+        <a href="#contact">Inquiries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Alcyone Studios · @metathesage</div>
+        <h1>Games, AI tooling, security, &amp; 3D visual systems.</h1>
+        <p class="lead">
+          Interactive showcase hub for Alcyone Industries — explore the live brushed-metal
+          Celestial 3D Icon Set, inspect the 16-piece iridescent metal pack, or jump straight
+          into our live games, software, and smart-contract security desk.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://alcyone-industries.pages.dev/" target="_blank" rel="noopener">Open Full Portfolio ↗</a>
+          <a class="btn" href="./celestial-3d.html">Fullscreen 3D Viewer</a>
+          <a class="btn" href="mailto:dev@pnthr.xyz">dev@pnthr.xyz</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="./assets/celestial-icons-sheet.png" alt="Celestial 3D Icons contact sheet" />
+        <div class="hero-card-meta">
+          <span>CELESTIAL 3D ICON SET · 10 ASSETS</span>
+          <span>PNG · WEBP · GIF · 3D HTML</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="icons-3d">
+      <div class="sec-head">
+        <div>
+          <h2>Interactive Celestial 3D Icons</h2>
+          <p>Zero-dependency brushed-metal &amp; iridescent WebGL showcase. Drag, switch themes, and inspect every asset live.</p>
+        </div>
+        <span class="tag">Live WebGL</span>
+      </div>
+      <div class="viewer-frame">
+        <div class="viewer-bar">
+          <span>celestial-3d.html · self-contained</span>
+          <a href="./celestial-3d.html">Open standalone ↗</a>
+        </div>
+        <iframe src="./celestial-3d.html" title="Celestial 3D Icon Set interactive viewer" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section id="metal-icons">
+      <div class="sec-head">
+        <div>
+          <h2>Iridescent Metal Icon Pack</h2>
+          <p>16 high-contrast UI &amp; companion emblems engineered for dark cosmic interfaces.</p>
+        </div>
+        <span class="tag">16 PNG Icons</span>
+      </div>
+      <div class="icon-grid">
+        <div class="icon-tile"><img src="./assets/metal-icons/alerts.png" alt="Alerts" loading="lazy" /><span>alerts</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/audio.png" alt="Audio" loading="lazy" /><span>audio</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/bloom.png" alt="Bloom" loading="lazy" /><span>bloom</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/boo.png" alt="Boo" loading="lazy" /><span>boo</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/byte.png" alt="Byte" loading="lazy" /><span>byte</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/call.png" alt="Call" loading="lazy" /><span>call</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/chat.png" alt="Chat" loading="lazy" /><span>chat</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/like.png" alt="Like" loading="lazy" /><span>like</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/mail.png" alt="Mail" loading="lazy" /><span>mail</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/mochi.png" alt="Mochi" loading="lazy" /><span>mochi</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/nimbus.png" alt="Nimbus" loading="lazy" /><span>nimbus</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/nova.png" alt="Nova" loading="lazy" /><span>nova</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/orbit.png" alt="Orbit" loading="lazy" /><span>orbit</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/send.png" alt="Send" loading="lazy" /><span>send</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/teddy.png" alt="Teddy" loading="lazy" /><span>teddy</span></div>
+        <div class="icon-tile"><img src="./assets/metal-icons/voice.png" alt="Voice" loading="lazy" /><span>voice</span></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <h2>Live Ecosystem</h2>
+          <p>Production deployments across games, AI harnesses, security tooling, and web experiences.</p>
+        </div>
+        <span class="tag">Verified Live</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://alcyone-industries.pages.dev/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>Alcyone Portfolio</h3><span class="tag">Studio</span></div>
+          <p>Full studio flagship with interactive dossiers, WebGL scenes, and project inquiries.</p>
+          <span class="card-link">alcyone-industries.pages.dev ↗</span>
+        </a>
+        <a class="card" href="https://www.pnthr.xyz/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>PNTHR</h3><span class="tag">Platform</span></div>
+          <p>Multi-chain intelligence radar, analytics, and product suite.</p>
+          <span class="card-link">pnthr.xyz ↗</span>
+        </a>
+        <a class="card" href="https://www.pnthr.xyz/audit" target="_blank" rel="noopener">
+          <div class="card-top"><h3>PNTHR Audit</h3><span class="tag">Security</span></div>
+          <p>Frozen-commit manual smart-contract security reviews and verdict-first reports.</p>
+          <span class="card-link">pnthr.xyz/audit ↗</span>
+        </a>
+        <a class="card" href="https://alcyone-ai.pages.dev/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>Alcyone AI</h3><span class="tag">Rust</span></div>
+          <p>Local agent harness with native WebView2 desktop cockpit and Computer Use.</p>
+          <span class="card-link">alcyone-ai.pages.dev ↗</span>
+        </a>
+        <a class="card" href="https://nulight-7xg.pages.dev/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>NU LIGHT</h3><span class="tag">FPS</span></div>
+          <p>4v4 browser arena shooter built in Three.js, paired with a UE 5.9 Arena line.</p>
+          <span class="card-link">nulight-7xg.pages.dev ↗</span>
+        </a>
+        <a class="card" href="https://opengame.io/g/n73temjckj" target="_blank" rel="noopener">
+          <div class="card-top"><h3>Pirates Glory</h3><span class="tag">Game Jam</span></div>
+          <p>Open-world pirate survival entry for OpenGame Game Jam #1.</p>
+          <span class="card-link">opengame.io/g/n73temjckj ↗</span>
+        </a>
+        <a class="card" href="https://sage-arcade.pages.dev/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>Sage Arcade</h3><span class="tag">Cabinet</span></div>
+          <p>47-game playable browser arcade built by Alcyone Industries.</p>
+          <span class="card-link">sage-arcade.pages.dev ↗</span>
+        </a>
+        <a class="card" href="https://nulight-world.pages.dev/" target="_blank" rel="noopener">
+          <div class="card-top"><h3>NU LIGHT World</h3><span class="tag">Lore</span></div>
+          <p>Universe portal and worldbuilding archive for the NU LIGHT timeline.</p>
+          <span class="card-link">nulight-world.pages.dev ↗</span>
+        </a>
+        <a class="card" href="https://github.com/metathesage/mint-intel" target="_blank" rel="noopener">
+          <div class="card-top"><h3>mint-intel</h3><span class="tag">OSS</span></div>
+          <p>Zero-dependency Solana SPL / Token-2022 mint authority decoder (Apache-2.0).</p>
+          <span class="card-link">github.com/metathesage/mint-intel ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-panel">
+        <div>
+          <h2>Commission a build or license these icon packs.</h2>
+          <p>Available for smart-contract audits, interactive WebGL sites, AI tooling, game prototypes, and commercial asset licensing.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:dev@pnthr.xyz">Email dev@pnthr.xyz</a>
+          <a class="btn" href="https://x.com/metathesage" target="_blank" rel="noopener">@metathesage ↗</a>
+          <a class="btn" href="https://github.com/metathesage" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Alcyone Industries · Games · Software · Security · Music</span>
+    <span>Source: <a href="https://github.com/metathesage/AlcyoneIndustries" target="_blank" rel="noopener">metathesage/AlcyoneIndustries</a></span>
+  </footer>
+</body>
+</html>
