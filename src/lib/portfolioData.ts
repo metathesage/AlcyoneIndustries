@@ -378,29 +378,6 @@ export const GAME_PROJECTS: GameProject[] = [
         'Automated Python metadata harvester compiling static catalog manifests for instant edge browsing.',
     },
   },
-  {
-    id: 'nu-light-world',
-    title: 'Nu Light World',
-    subtitle: 'Complete universe portal · 12 Engines',
-    category: 'portal',
-    summary:
-      'The master showcase indexing 47 projects across 12 engines—Web, UE5, Unity, Rust, Python, Blender & AI pipelines—with live filters and pipeline breakdowns.',
-    philosophy: 'One house, one forge across every engine.',
-    stack: 'HTML · Tailwind · JavaScript · Cloudflare Pages',
-    href: 'https://nulight-world.pages.dev/',
-    ctaLabel: 'Explore Universe',
-    accent: '#D8E4FF',
-    motif: 'portal',
-    dossier: {
-      role: 'Universe Architecture & Cross-Engine Showcase',
-      highlights: [
-        'Unified taxonomy spanning 12 engines and creative toolchains under one navigable portal.',
-        'Deep pipeline breakdowns connecting Blender rigs, AI agents, and live browser runtimes.',
-      ],
-      architecture:
-        'Zero-bloat static edge deployment on Cloudflare Pages with instant client-side facet filtering.',
-    },
-  },
 ];
 
 export const NOEL_FRAMES: NoelFrame[] = [

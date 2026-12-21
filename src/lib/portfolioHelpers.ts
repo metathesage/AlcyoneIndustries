@@ -38,7 +38,7 @@ export function buildAllDossiers(): DossierEntry[] {
     stack: 'TypeScript · React · Three.js · Unreal Engine 5 · Rust · Python',
     highlights: [
       '71 pages & 63 live API routes powering PNTHR on-chain intelligence.',
-      '47 playable games and prototypes indexed across 12 engines in Sage Arcade and Nu Light World.',
+      '47 playable games and prototypes indexed across 12 engines in Sage Arcade.',
       '8 custom browser extensions, local AI cockpits, and developer tools built for speed.',
     ],
     architecture:
