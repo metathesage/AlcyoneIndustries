@@ -178,7 +178,7 @@ test('buildStandaloneSplashHtml produces valid self-contained HTML with embedded
 });
 
 test('portfolio filters and dossier registry return accurate results', () => {
-  assert.equal(filterGamesByCategory(GAME_PROJECTS, 'all').length, 8);
+  assert.equal(filterGamesByCategory(GAME_PROJECTS, 'all').length, 7);
   const browserGames = filterGamesByCategory(GAME_PROJECTS, 'browser');
   assert.ok(browserGames.length > 0 && browserGames.every((g) => g.category === 'browser'));
 

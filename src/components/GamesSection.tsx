@@ -10,7 +10,7 @@ interface GamesSectionProps {
 }
 
 const GAME_FILTERS: { id: GameCategory; label: string }[] = [
-  { id: 'all', label: 'All Worlds (8)' },
+  { id: 'all', label: 'All Worlds (7)' },
   { id: 'browser', label: 'Browser 3D' },
   { id: 'engine', label: 'Unreal / Jam' },
   { id: 'portal', label: 'Portals' },
